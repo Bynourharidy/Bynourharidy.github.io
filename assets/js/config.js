@@ -5,7 +5,7 @@
 window.SITE_CONFIG = {
   // WhatsApp number in international format, digits only (e.g. Egypt: "2010XXXXXXXX").
   // Leave empty and WhatsApp opens with the brief ready but no recipient selected.
-  whatsapp: "",
+  whatsapp: "201028004999",
 
   // Studio inbox for briefs sent by email. Leave empty to hide the email option.
   email: "",
