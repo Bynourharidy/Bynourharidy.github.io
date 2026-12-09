@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bynourharidy</title>
+<meta name="claude:search" content="The website of bynourharidy, a web design and development studio. Visitors move a cursor light that makes the giant headline cast shadows, explore seven interactive concept websites in a sideways gallery, restyle a sample site by industry, fix a broken website against the clock, hunt hidden sparks and send a project brief. Dark, lit by vivid orange, with huge variable-width type and a glowing orb mascot.">
+<meta name="description" content="bynourharidy designs and builds websites that make businesses impossible to ignore. Explore seven interactive concept sites, restyle a website for your industry and start your project.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="bynourharidy: we make the internet stop scrolling">
+<meta property="og:description" content="Web design and development studio. Custom websites, online stores, landing pages and brand identities built to be impossible to ignore.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Geist:wght@300..700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Shrikhand&family=Big+Shoulders+Display:wght@800;900&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,500&family=Bowlby+One&family=Sora:wght@300;600&family=Syne:wght@700;800&display=swap">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/concepts.css">
+<script>
+  /* Runs before first paint: flags JS, reduced motion and the light-on intro. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) d.classList.add('reduced');
+    var h = location.hash.slice(1);
+    if (!reduced && (!h || h === 'top')) {
+      d.classList.add('intro');
+      setTimeout(function () { d.classList.remove('intro'); }, 4000);
+    }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "bynourharidy",
+  "description": "Web design and development studio building custom websites, online stores, landing pages and brand identities.",
+  "knowsAbout": ["Website design", "Website development", "E-commerce websites", "Landing pages", "Branding and digital identity", "Website redesign", "Website maintenance"],
+  "areaServed": "Worldwide"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0Z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<div class="ambient" aria-hidden="true"></div>
+<div class="intro-screen" aria-hidden="true"><span class="intro-filament"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="bynourharidy, back to top"><span class="brand-dot" aria-hidden="true"></span>bynourharidy</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#work" data-nav="work"><span data-text="Work">Work</span></a>
+    <a href="#play" data-nav="play"><span data-text="Play">Play</span></a>
+    <a href="#services" data-nav="services"><span data-text="Services">Services</span></a>
+    <a href="#why" data-nav="why"><span data-text="Why us">Why us</span></a>
+    <a href="#lab" data-nav="lab"><span data-text="Lab">Lab</span></a>
+  </nav>
+  <div class="nav-actions">
+    <a class="nav-wa" href="https://wa.me/" data-wa="Hi bynourharidy, I'd like to talk about a website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+    <a class="btn btn-primary btn-sm" href="#contact" data-magnetic data-cursor="go"><span class="btn-label">Let's build yours</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#work">Work</a>
+    <a href="#play">Play</a>
+    <a href="#services">Services</a>
+    <a href="#why">Why us</a>
+    <a href="#lab">Lab</a>
+    <a href="#contact">Start a project</a>
+  </nav>
+  <a class="menu-wa" href="https://wa.me/" data-wa="Hi bynourharidy, I'd like to talk about a website." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="hero-stage">
+      <div class="hero-floats" aria-hidden="true">
+        <div class="hf hf-a" data-depth=".35"><div class="hf-in"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><div class="mini" data-mini="maison-vela"></div></div></div></div>
+        <div class="hf hf-b" data-depth=".6"><div class="hf-in"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><div class="mini" data-mini="nocturne"></div></div></div></div>
+        <div class="hf hf-c" data-depth=".2"><div class="hf-in"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div><div class="mini" data-mini="brasa"></div></div></div></div>
+        <div class="hf hf-d" data-depth=".9"><div class="hf-in chip chip-type"><span class="ct-aa">Aa</span><span class="ct-meta">Bodoni Moda<br>italic, 96pt</span></div></div>
+        <div class="hf hf-e" data-depth="1.1"><div class="hf-in chip chip-pal"><i style="--c:#FF5B1A"></i><i style="--c:#FFF1E0"></i><i style="--c:#7C83FF"></i><i style="--c:#3B1205"></i><i style="--c:#000"></i></div></div>
+        <div class="hf hf-f" data-depth=".75"><div class="hf-in chip chip-btn"><span>Publish site</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
+      </div>
+      <h1 class="hero-title" id="hero-title">
+        <span class="sr-only">We make the internet stop scrolling.</span>
+        <span class="type-fit hero-type" aria-hidden="true" data-fit="We make the|internet|stop scrolling." data-fit-narrow="We make the|internet|stop|scrolling." data-shadow>We make the internet stop scrolling.</span>
+      </h1>
+    </div>
+    <div class="hero-foot">
+      <p class="hero-sub">We don't just build websites. We build digital experiences that make businesses impossible to ignore.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contact" data-magnetic data-cursor="go"><span class="btn-label">Let's build yours</span></a>
+        <a class="btn btn-ghost" href="#work" data-magnetic><span class="btn-label">Explore our world</span></a>
+      </div>
+      <p class="hero-hint" aria-hidden="true"><span class="hint-fine">You're holding the light. Move it around.</span><span class="hint-touch">Drag across the screen to move the light.</span></p>
+    </div>
+    <button class="spark" data-spark="hero" aria-label="Hidden spark" style="right:max(2.4vw,14px);top:44%"><svg aria-hidden="true"><use href="#i-spark"/></svg></button>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="manifesto" aria-label="What we believe">
+    <div class="manifesto-pin">
+      <p class="manifesto-big" data-words>Your business deserves more than a website.</p>
+      <div class="manifesto-foot">
+        <p>It deserves a first impression people screenshot, a story they repeat, and a site that keeps selling long after launch day.</p>
+        <p class="nour">Nour <span lang="ar" dir="rtl">نور</span> is Arabic for light. That's the whole idea: when someone finds your business, it should be the brightest thing on their screen.<button class="spark spark-inline" data-spark="manifesto" aria-label="Hidden spark"><svg aria-hidden="true"><use href="#i-spark"/></svg></button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work-head band-x">
+      <h2 class="h2" id="work-title" data-sweep>Seven brands that don't exist. Yet.</h2>
+      <div class="work-intro">
+        <p>Each one has its own identity, typeface, colour and behaviour, because yours should too. Hover to play with them, click to step inside.</p>
+        <p class="note">All seven are concept projects designed by the studio to show range. None of them are client work.</p>
+      </div>
+    </div>
+
+    <div class="hs" data-hs>
+      <div class="hs-sticky">
+        <div class="hs-track" tabindex="-1">
+          <article class="proj" data-concept="brasa">
+            <span class="proj-word" aria-hidden="true">Fire</span>
+            <a class="proj-screen" href="#brasa" data-cursor="open" aria-label="Open the Brasa concept"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>brasa.house</span></div><div class="mini" data-mini="brasa"></div></div></a>
+            <div class="proj-meta">
+              <p class="proj-ind">Restaurants and hospitality</p>
+              <h3><a href="#brasa">Brasa</a></h3>
+              <p>An open-fire grill house that smells like smoke before you scroll. Tonight's menu, live table booking and a site as loud as the kitchen.</p>
+              <span class="tag">Concept project</span>
+            </div>
+          </article>
+          <article class="proj" data-concept="maison-vela">
+            <span class="proj-word" aria-hidden="true">Silk</span>
+            <a class="proj-screen" href="#maison-vela" data-cursor="open" aria-label="Open the Maison Vela concept"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>maisonvela.com</span></div><div class="mini" data-mini="maison-vela"></div></div></a>
+            <div class="proj-meta">
+              <p class="proj-ind">Fashion and luxury</p>
+              <h3><a href="#maison-vela">Maison Vela</a></h3>
+              <p>A couture label that whispers. Editorial pacing, slow reveals and a lookbook that feels like turning the pages of a magazine.</p>
+              <span class="tag">Concept project</span>
+            </div>
+          </article>
+          <article class="proj" data-concept="nocturne">
+            <span class="proj-word" aria-hidden="true">Speed</span>
+            <a class="proj-screen" href="#nocturne" data-cursor="open" aria-label="Open the Nocturne GT concept"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>nocturne.cars</span></div><div class="mini" data-mini="nocturne"></div></div></a>
+            <div class="proj-meta">
+              <p class="proj-ind">Automotive</p>
+              <h3><a href="#nocturne">Nocturne GT</a></h3>
+              <p>An electric grand tourer launched like a film premiere. Cinematic pacing, a live paint configurator and test-drive booking.</p>
+              <span class="tag">Concept project</span>
+            </div>
+          </article>
+          <article class="proj" data-concept="linea">
+            <span class="proj-word" aria-hidden="true">Stone</span>
+            <a class="proj-screen" href="#linea" data-cursor="open" aria-label="Open the Linea Residences concept"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>linearesidences.com</span></div><div class="mini" data-mini="linea"></div></div></a>
+            <div class="proj-meta">
+              <p class="proj-ind">Real estate</p>
+              <h3><a href="#linea">Linea Residences</a></h3>
+              <p>Riverside apartments sold through architecture: a tower that lights up floor by floor, and plans you can explore before a viewing.</p>
+              <span class="tag">Concept project</span>
+            </div>
+          </article>
+          <article class="proj" data-concept="pulp">
+            <span class="proj-word" aria-hidden="true">Juice</span>
+            <a class="proj-screen" href="#pulp" data-cursor="open" aria-label="Open the Pulp concept"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>pulp.shop</span></div><div class="mini" data-mini="pulp"></div></div></a>
+            <div class="proj-meta">
+              <p class="proj-ind">E-commerce</p>
+              <h3><a href="#pulp">Pulp</a></h3>
+              <p>A cold-pressed juice shop with the energy of a sticker sheet. An add-to-cart that feels like a snack, and bundles that build themselves.</p>
+              <span class="tag">Concept project</span>
+            </div>
+          </article>
+          <article class="proj" data-concept="parallel">
+            <span class="proj-word" aria-hidden="true">Signal</span>
+            <a class="proj-screen" href="#parallel" data-cursor="open" aria-label="Open the Parallel concept"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>parallel.so</span></div><div class="mini" data-mini="parallel"></div></div></a>
+            <div class="proj-meta">
+              <p class="proj-ind">Technology and startups</p>
+              <h3><a href="#parallel">Parallel</a></h3>
+              <p>An AI operations platform that explains itself in five seconds: product-first hero, live interface and pricing that doesn't need a calculator.</p>
+              <span class="tag">Concept project</span>
+            </div>
+          </article>
+          <article class="proj" data-concept="salma">
+            <span class="proj-word" aria-hidden="true">Film</span>
+            <a class="proj-screen" href="#salma" data-cursor="open" aria-label="Open the Salma Idris concept"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>salmaidris.studio</span></div><div class="mini" data-mini="salma"></div></div></a>
+            <div class="proj-meta">
+              <p class="proj-ind">Personal brands</p>
+              <h3><a href="#salma">Salma Idris</a></h3>
+              <p>A director and photographer's portfolio built like a darkroom: contact sheets, safelight red and work that develops as you look.</p>
+              <span class="tag">Concept project</span>
+            </div>
+          </article>
+          <article class="proj proj-end">
+            <p class="proj-end-big">Yours could be number eight.</p>
+            <p>Tell us what you sell and who you sell it to. We'll make it look like nothing else online.</p>
+            <a class="btn btn-primary" href="#contact" data-magnetic data-cursor="go"><span class="btn-label">Let's build yours</span></a>
+            <button class="spark" data-spark="work" aria-label="Hidden spark" style="right:8%;bottom:10%"><svg aria-hidden="true"><use href="#i-spark"/></svg></button>
+          </article>
+        </div>
+      <div class="hs-ui band-x">
+        <div class="hs-progress" aria-hidden="true"><i></i></div>
+        <div class="hs-btns">
+          <button class="round-btn" data-hs-prev aria-label="Previous project"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+          <button class="round-btn" data-hs-next aria-label="Next project"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY: TRANSFORMER -->
+  <section class="play" id="play" aria-labelledby="play-title" data-tf="restaurant">
+    <div class="play-in band-x">
+      <div class="play-head">
+        <h2 class="play-title" id="play-title">What could your business look like?</h2>
+        <p class="play-lead">Pick an industry and watch this whole section change identity. Type your business name and it goes on the sign.</p>
+      </div>
+      <div class="play-grid">
+        <div class="play-controls">
+          <label class="field-label" for="tf-name">Your business name</label>
+          <input class="tf-input" id="tf-name" type="text" maxlength="28" autocomplete="organization" placeholder="Type it here">
+          <p class="field-label" id="tf-ind-label">Your industry</p>
+          <div class="tf-chips" role="group" aria-labelledby="tf-ind-label">
+            <button class="tf-chip" data-tf-key="restaurant" aria-pressed="true">Restaurant</button>
+            <button class="tf-chip" data-tf-key="fashion" aria-pressed="false">Fashion</button>
+            <button class="tf-chip" data-tf-key="automotive" aria-pressed="false">Automotive</button>
+            <button class="tf-chip" data-tf-key="realestate" aria-pressed="false">Real estate</button>
+            <button class="tf-chip" data-tf-key="wellness" aria-pressed="false">Wellness</button>
+            <button class="tf-chip" data-tf-key="tech" aria-pressed="false">Tech startup</button>
+          </div>
+          <div class="tf-actions">
+            <button class="tf-random" id="tf-random" type="button">Surprise me</button>
+            <a class="tf-go" id="tf-go" href="#contact" data-cursor="go">Start with this direction</a>
+          </div>
+          <p class="tf-note">A taste of the range, not a template: every real project starts from a blank page.</p>
+        </div>
+        <div class="tf-browser" aria-live="polite">
+          <div class="tf-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="tf-url" id="tf-url">saffronhouse.com</span></div>
+          <div class="tf-site" id="tf-site">
+            <header class="tf-nav">
+              <span class="tf-logo"><i class="tf-mark" aria-hidden="true"></i><span id="tf-logo">Saffron House</span></span>
+              <span class="tf-menu" id="tf-menu"><span>Menu</span><span>Story</span><span>Visit</span></span>
+              <span class="tf-navcta" id="tf-navcta">Book a table</span>
+            </header>
+            <div class="tf-hero">
+              <div class="tf-copy">
+                <p class="tf-kick" id="tf-kick">Charcoal kitchen, est. 2026</p>
+                <p class="tf-h" id="tf-h">Saffron House. Slow-cooked, loud and open late.</p>
+                <p class="tf-sub" id="tf-sub">Charcoal grills, family recipes and a table that's waiting for you.</p>
+                <span class="tf-btn" id="tf-btn">Book a table</span>
+              </div>
+              <div class="tf-art" id="tf-art" aria-hidden="true"></div>
+            </div>
+            <div class="tf-feats" id="tf-feats"></div>
+            <button class="spark" data-spark="play" aria-label="Hidden spark" style="right:12px;bottom:10px;--spark:currentColor"><svg aria-hidden="true"><use href="#i-spark"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services" aria-labelledby="svc-title">
+    <div class="services-in band-x">
+      <div class="services-head">
+        <h2 class="h2" id="svc-title" data-sweep>Pick the problem. We'll build the fix.</h2>
+        <p>Seven ways we turn a business that's easy to scroll past into one people stop for. Hover for a preview, open one to see what changes.</p>
+      </div>
+      <ul class="svc-list">
+        <li class="svc" data-vg="design">
+          <button class="svc-row" aria-expanded="false" aria-controls="svc-1" data-cursor="peek">
+            <span class="svc-name" data-text="Website design">Website design</span>
+            <span class="svc-line">From "we have a website" to "have you seen their website?"</span>
+            <span class="svc-icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="svc-body" id="svc-1" hidden>
+            <p>A custom design built around how your customers actually decide. No templates, no stock layouts, nothing that anyone else already has.</p>
+            <ul><li>Art direction led by your brand</li><li>Designs for phone, tablet and desktop</li><li>A clickable prototype before we build</li><li>Page structure that leads to action</li></ul>
+            <a class="svc-cta" href="#contact" data-prefill-type="Business website">Start a design project</a>
+          </div>
+        </li>
+        <li class="svc" data-vg="dev">
+          <button class="svc-row" aria-expanded="false" aria-controls="svc-2" data-cursor="peek">
+            <span class="svc-name" data-text="Development">Development</span>
+            <span class="svc-line">From a beautiful design file to a site that feels instant.</span>
+            <span class="svc-icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="svc-body" id="svc-2" hidden>
+            <p>Hand-built and fast on a mid-range phone with a patchy connection. Animations that run smoothly instead of costing you visitors, and a CMS so you can edit content yourself.</p>
+            <ul><li>Clean, maintainable code</li><li>A performance budget on every page</li><li>Search-friendly structure from day one</li><li>Content you can update without us</li></ul>
+            <a class="svc-cta" href="#contact" data-prefill-type="Business website">Start a build</a>
+          </div>
+        </li>
+        <li class="svc" data-vg="shop">
+          <button class="svc-row" aria-expanded="false" aria-controls="svc-3" data-cursor="peek">
+            <span class="svc-name" data-text="E-commerce">E-commerce</span>
+            <span class="svc-line">From browsing to buying, without the friction in between.</span>
+            <span class="svc-icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="svc-body" id="svc-3" hidden>
+            <p>Online stores where products look worth the price and checkout takes seconds, not a scavenger hunt.</p>
+            <ul><li>Product pages designed to sell</li><li>Fast, simple checkout</li><li>Payments and shipping set up</li><li>Order and inventory tools</li></ul>
+            <a class="svc-cta" href="#contact" data-prefill-type="Online store">Start a store</a>
+          </div>
+        </li>
+        <li class="svc" data-vg="landing">
+          <button class="svc-row" aria-expanded="false" aria-controls="svc-4" data-cursor="peek">
+            <span class="svc-name" data-text="Landing pages">Landing pages</span>
+            <span class="svc-line">From ad spend to actual enquiries.</span>
+            <span class="svc-icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="svc-body" id="svc-4" hidden>
+            <p>One page, one job. Built for a launch, a campaign or an offer, and judged on whether people act.</p>
+            <ul><li>A layout built around one action</li><li>Variants ready for A/B tests</li><li>Analytics and event tracking</li><li>Live in days, not months</li></ul>
+            <a class="svc-cta" href="#contact" data-prefill-type="Landing page">Start a landing page</a>
+          </div>
+        </li>
+        <li class="svc" data-vg="brand">
+          <button class="svc-row" aria-expanded="false" aria-controls="svc-5" data-cursor="peek">
+            <span class="svc-name" data-text="Branding">Branding</span>
+            <span class="svc-line">From "a logo" to a look people recognise across the room.</span>
+            <span class="svc-icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="svc-body" id="svc-5" hidden>
+            <p>Branding and digital identity: logo, type, colour, motion and voice, designed as one system that works on screens first and everywhere else after.</p>
+            <ul><li>Logo and mark system</li><li>Colour and type palette</li><li>Motion and interaction rules</li><li>Guidelines your team will actually use</li></ul>
+            <a class="svc-cta" href="#contact" data-prefill-type="Brand + website">Start a brand</a>
+          </div>
+        </li>
+        <li class="svc" data-vg="redesign">
+          <button class="svc-row" aria-expanded="false" aria-controls="svc-6" data-cursor="peek">
+            <span class="svc-name" data-text="Redesign">Redesign</span>
+            <span class="svc-line">From the site you apologise for to the link you send first.</span>
+            <span class="svc-icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="svc-body" id="svc-6" hidden>
+            <p>Website redesign that keeps what already works (your search rankings, your content, your customers' habits) and rebuilds everything else.</p>
+            <ul><li>An audit of what's costing you customers</li><li>Content and SEO carried over</li><li>Redirects so no old link breaks</li><li>A before-and-after speed comparison</li></ul>
+            <a class="svc-cta" href="#contact" data-prefill-type="Redesign">Start a redesign</a>
+          </div>
+        </li>
+        <li class="svc" data-vg="care">
+          <button class="svc-row" aria-expanded="false" aria-controls="svc-7" data-cursor="peek">
+            <span class="svc-name" data-text="Maintenance">Maintenance</span>
+            <span class="svc-line">From "is the site down?" to never having to ask.</span>
+            <span class="svc-icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="svc-body" id="svc-7" hidden>
+            <p>Website maintenance: updates, backups, security, speed checks and small changes, handled every month so your site stays as sharp as launch day.</p>
+            <ul><li>Monthly updates and backups</li><li>Uptime and security monitoring</li><li>Content changes on request</li><li>A short performance report each month</li></ul>
+            <a class="svc-cta" href="#contact" data-prefill-type="Something else">Ask about maintenance</a>
+            <button class="spark spark-inline" data-spark="services" aria-label="Hidden spark"><svg aria-hidden="true"><use href="#i-spark"/></svg></button>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="peek" aria-hidden="true">
+      <div class="vg vg-design"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div class="vg vg-dev"><span class="code"><i></i><i></i><i></i><i></i><i></i></span><span class="ui"><i></i><i></i><i></i></span></div>
+      <div class="vg vg-shop"><span class="card"><i></i><b>Add to bag</b></span><span class="bag">0</span></div>
+      <div class="vg vg-landing"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="goal">Booked</span></div>
+      <div class="vg vg-brand"><span class="mark"></span><span class="sw"><i></i><i></i><i></i></span></div>
+      <div class="vg vg-redesign"><span class="old">Old site</span><span class="new">New site</span></div>
+      <div class="vg vg-care"><svg viewBox="0 0 240 80" preserveAspectRatio="none"><path d="M0 40h60l10-24 14 48 12-36 8 12h136"/></svg><span>All systems normal</span></div>
+    </div>
+  </section>
+
+  <!-- WHY: FIX-IT CHALLENGE -->
+  <section class="why" id="why" aria-labelledby="why-title">
+    <div class="band-x">
+      <div class="why-head">
+        <h2 class="h2" id="why-title" data-sweep>Ordinary websites lose people in seconds. Fix one and you'll see why.</h2>
+        <p>Below is a perfectly average bakery website. Six problems separate it from a digital experience. Click each one to fix it, and beat the clock while you're at it.</p>
+      </div>
+      <div class="fix" id="fix">
+        <div class="fix-stage">
+          <div class="fix-browser">
+            <div class="fix-chrome" aria-hidden="true"><i></i><i></i><i></i><span>crumbandco.com</span></div>
+            <div class="fs" id="fs">
+              <div class="fs-nav"><span class="fs-logo"><i class="fs-mark"></i><span class="t-bad">TemplateCo Bakery</span><span class="t-good">Crumb &amp; Co.</span></span><span class="fs-menu"><span>Home</span><span>About Us</span><span>Products</span><span>Contact</span></span></div>
+              <div class="fs-hero">
+                <div class="fs-copy">
+                  <p class="fs-h"><span class="t-bad">Welcome To Our Website!!</span><span class="t-good">Bread worth waking up for.</span></p>
+                  <p class="fs-p"><span class="t-bad">We are a leading provider of quality bakery solutions. Click below to learn more about us.</span><span class="t-good">Sourdough fermented for 36 hours, baked at dawn, usually gone by noon.</span></p>
+                  <span class="fs-cta"><span class="t-bad">click here</span><span class="t-good">Order for pickup</span></span>
+                </div>
+                <div class="fs-img">
+                  <span class="fs-load"><i class="fs-spin"></i><span>Loading hero.jpg (6.2 MB)</span></span>
+                  <svg class="fs-art" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="122" rx="80" ry="10" fill="rgba(0,0,0,.18)"/><path d="M24 98c0-40 34-64 76-64s76 24 76 64c0 14-12 20-76 20S24 112 24 98z" fill="#C8692B"/><path d="M40 92c0-28 26-46 60-46s60 18 60 46" fill="none" stroke="#E9A66B" stroke-width="5" stroke-linecap="round"/><path d="M62 60l14 16M92 52l10 20M124 56l8 18" stroke="#FFE2BC" stroke-width="6" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <div class="fs-cards">
+                <div class="fs-card"><b><span class="t-bad">Our Products</span><span class="t-good">36-hour sourdough</span></b><span><span class="t-bad">Lorem ipsum dolor sit amet consectetur.</span><span class="t-good">Baked from 5am, daily.</span></span></div>
+                <div class="fs-card"><b><span class="t-bad">About Us</span><span class="t-good">Open at 6:30</span></b><span><span class="t-bad">Lorem ipsum dolor sit amet.</span><span class="t-good">Coffee's on before the bread's out.</span></span></div>
+                <div class="fs-card"><b><span class="t-bad">Contact Us</span><span class="t-good">Order ahead</span></b><span><span class="t-bad">Lorem ipsum dolor.</span><span class="t-good">Skip the queue, pick up warm.</span></span></div>
+              </div>
+            </div>
+            <button class="fix-hot" data-fix="brand" style="--x:14%;--y:9%" aria-label="Fix: six colours, zero identity"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button class="fix-hot" data-fix="design" style="--x:30%;--y:34%" aria-label="Fix: same template as everyone else"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button class="fix-hot" data-fix="cta" style="--x:12%;--y:66%" aria-label="Fix: a grey link nobody clicks"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button class="fix-hot" data-fix="speed" style="--x:74%;--y:44%" aria-label="Fix: a 6 MB image still loading"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button class="fix-hot" data-fix="align" style="--x:56%;--y:86%" aria-label="Fix: nothing lines up"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="fix-phone">
+            <div class="fix-phone-screen" id="fix-phone"></div>
+            <button class="fix-hot" data-fix="mobile" style="--x:50%;--y:46%" aria-label="Fix: unreadable on a phone"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <div class="fix-panel">
+          <div class="fix-score">
+            <p class="fix-count"><b id="fix-count">0</b> of 6 fixed</p>
+            <p class="fix-time" id="fix-time">0.0s</p>
+            <div class="fix-meter" aria-hidden="true"><i id="fix-meter"></i></div>
+          </div>
+          <ul class="fix-list">
+            <li data-fix-row="design"><button class="fix-item" data-fix="design" aria-pressed="false"><span class="fi-problem">Same template as everyone else</span><span class="fi-fix">Make it custom</span></button><p class="fi-why">Templates are designed for everyone, so they fit no one. Custom design starts from your customers and your story, so nothing else looks like you.</p></li>
+            <li data-fix-row="mobile"><button class="fix-item" data-fix="mobile" aria-pressed="false"><span class="fi-problem">Unreadable on a phone</span><span class="fi-fix">Make it responsive</span></button><p class="fi-why">Most visits happen on a phone. Every layout we ship is designed for phone, tablet and desktop, not shrunk to fit.</p></li>
+            <li data-fix-row="speed"><button class="fix-item" data-fix="speed" aria-pressed="false"><span class="fi-problem">A 6 MB image, still loading</span><span class="fi-fix">Make it fast</span></button><div class="fi-why"><p>Every second of waiting loses visitors. We set a weight budget for every page and keep animation smooth on mid-range phones.</p><div class="race" aria-label="Illustrative load comparison"><span class="race-row"><b>Typical template</b><i class="race-bar slow"></i></span><span class="race-row"><b>Our budget</b><i class="race-bar fast"></i></span><small>Illustrative</small></div></div></li>
+            <li data-fix-row="cta"><button class="fix-item" data-fix="cta" aria-pressed="false"><span class="fi-problem">A grey "click here" nobody clicks</span><span class="fi-fix">Make it convert</span></button><p class="fi-why">Pretty isn't the goal; enquiries are. Every page gets one clear next step, placed where people are ready to take it.</p></li>
+            <li data-fix-row="align"><button class="fix-item" data-fix="align" aria-pressed="false"><span class="fi-problem">Nothing lines up</span><span class="fi-fix">Sweat the details</span></button><p class="fi-why">Crooked spacing reads as a careless business, even when visitors can't say why. We align every element to a system, down to the pixel.</p></li>
+            <li data-fix-row="brand"><button class="fix-item" data-fix="brand" aria-pressed="false"><span class="fi-problem">Six colours, zero identity</span><span class="fi-fix">Make it recognisable</span></button><p class="fi-why">One consistent colour, type and voice system makes you recognisable everywhere: your site, your socials, your packaging, your shopfront.</p></li>
+          </ul>
+          <div class="fix-actions">
+            <button class="text-btn" id="fix-reset" type="button">Start over</button>
+            <button class="text-btn" id="fix-compare" type="button" aria-pressed="false" disabled>Show the before</button>
+          </div>
+        </div>
+      </div>
+      <div class="fix-done" id="fix-done" hidden tabindex="-1">
+        <p class="fix-done-big" id="fix-done-text">Fixed.</p>
+        <p>That's the gap between a website and a digital experience, and we close it on every page we make.</p>
+        <a class="btn btn-primary" href="#contact" data-magnetic data-cursor="go"><span class="btn-label">Let's fix yours</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section class="lab" id="lab" aria-labelledby="lab-title">
+    <div class="band-x">
+      <div class="lab-head">
+        <h2 class="h2" id="lab-title" data-sweep>The Lab. Different every time you come back.</h2>
+        <div>
+          <p>Experiments, website ideas and a featured design that rotates every Monday. It's where we try things before clients ask for them.</p>
+          <p class="lab-visit" id="lab-visit">First time here? Come back next week and this page will be different.</p>
+        </div>
+      </div>
+      <div class="lab-grid">
+        <article class="lab-tile lab-feature" id="lab-feature" aria-labelledby="feat-title">
+          <div class="feat-poster" id="feat-poster" aria-hidden="true"><span class="feat-art"></span><span class="feat-word" id="feat-word"></span></div>
+          <div class="feat-meta">
+            <p class="feat-when" id="feat-when">Featured design of the week</p>
+            <h3 id="feat-title">Featured design</h3>
+            <p id="feat-desc"></p>
+            <p class="feat-next" id="feat-next"></p>
+          </div>
+        </article>
+        <article class="lab-tile lab-idea" aria-labelledby="idea-title">
+          <h3 id="idea-title">Idea machine</h3>
+          <p class="idea-text" id="idea-text" aria-live="polite">A pizza place where the menu is a pizza you slice to browse.</p>
+          <div class="idea-row">
+            <button class="pill-btn" id="idea-btn" type="button">Give me another</button>
+            <span class="idea-count" id="idea-count">1 of 24</span>
+          </div>
+        </article>
+        <article class="lab-tile lab-word" aria-labelledby="word-title">
+          <h3 id="word-title">A brand from one word</h3>
+          <label class="sr-only" for="word-in">Type a word</label>
+          <input class="word-in" id="word-in" type="text" maxlength="18" value="Cairo" autocomplete="off" spellcheck="false">
+          <div class="word-out" id="word-out" aria-live="polite">
+            <p class="word-lock" id="word-lock">Cairo</p>
+            <div class="word-sw" id="word-sw"></div>
+            <p class="word-pair" id="word-pair"></p>
+          </div>
+          <button class="text-btn" id="word-copy" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copy palette</button>
+        </article>
+        <article class="lab-tile lab-dodge" aria-labelledby="dodge-title">
+          <h3 id="dodge-title">Type that dodges you</h3>
+          <p class="dodge-help"><span class="hint-fine">Chase the letters with your cursor.</span><span class="hint-touch">Drag your finger through the letters.</span></p>
+          <div class="dodge" id="dodge" aria-hidden="true">bynourharidy</div>
+          <button class="spark" data-spark="lab" aria-label="Hidden spark" style="right:18px;top:18px"><svg aria-hidden="true"><use href="#i-spark"/></svg></button>
+        </article>
+        <article class="lab-tile lab-hunt" aria-labelledby="hunt-title">
+          <h3 id="hunt-title">Spark hunt</h3>
+          <p id="hunt-text">Seven sparks are hidden around this site. Find them all to unlock blackout mode.</p>
+          <div class="hunt-dots" id="hunt-dots" aria-hidden="true"></div>
+          <button class="pill-btn" id="hunt-blackout" type="button" aria-pressed="false" hidden>Turn on blackout mode</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact-glow" aria-hidden="true"></div>
+    <div class="band-x">
+      <h2 class="contact-title" id="contact-title">
+        <span class="sr-only">Enough looking at what we can build. Let's build yours.</span>
+        <span class="type-fit" aria-hidden="true" data-fit="Enough looking at|what we can build.|Let's build yours." data-fit-narrow="Enough|looking at|what we can|build. Let's|build yours." data-shadow>Enough looking at what we can build. Let's build yours.</span>
+      </h2>
+      <div class="contact-grid">
+        <aside class="contact-side">
+          <a class="wa-card" href="https://wa.me/" data-wa="Hi bynourharidy, I'd like to talk about a website." target="_blank" rel="noopener" data-magnetic>
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            <span><b>Rather just talk?</b><span>Message us on WhatsApp</span></span>
+          </a>
+          <p class="contact-mail" id="contact-mail" hidden>Or email <a href="#" id="contact-mail-link"></a></p>
+          <h3 class="steps-title">What happens next</h3>
+          <ol class="steps">
+            <li>You send the brief. Two minutes, tops.</li>
+            <li>We reply with questions and a first direction.</li>
+            <li>We meet, sketch and agree what we're building.</li>
+            <li>You get a proposal with scope, timeline and price.</li>
+          </ol>
+        </aside>
+
+        <form class="brief" id="brief" novalidate>
+          <div class="brief-fields" id="brief-fields">
+            <div class="f-row f-half">
+              <div class="f">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+                <p class="f-err" id="e-name"></p>
+              </div>
+              <div class="f">
+                <label for="f-biz">Business name</label>
+                <input id="f-biz" name="business" type="text" autocomplete="organization" required aria-describedby="e-biz">
+                <p class="f-err" id="e-biz"></p>
+              </div>
+            </div>
+            <div class="f">
+              <label for="f-contact">Email or WhatsApp number</label>
+              <input id="f-contact" name="contact" type="text" inputmode="email" autocomplete="email" required aria-describedby="h-contact e-contact" placeholder="you@business.com or +20 100 000 0000">
+              <p class="f-help" id="h-contact">Whichever you'd rather we reply on.</p>
+              <p class="f-err" id="e-contact"></p>
+            </div>
+            <fieldset class="f" aria-describedby="e-type">
+              <legend>What do you need?</legend>
+              <div class="chips" id="f-types"></div>
+              <p class="f-err" id="e-type"></p>
+            </fieldset>
+            <fieldset class="f">
+              <legend>Approximate budget <span class="opt">(optional)</span></legend>
+              <div class="chips" id="f-budgets"></div>
+            </fieldset>
+            <div class="f">
+              <label for="f-msg">Tell us about the project</label>
+              <textarea id="f-msg" name="message" rows="5" maxlength="1500" required aria-describedby="h-msg e-msg" placeholder="What do you sell, who buys it, and what should the website change for you?"></textarea>
+              <p class="f-help" id="h-msg"><span id="msg-count">0</span> / 1500</p>
+              <p class="f-err" id="e-msg"></p>
+            </div>
+            <div class="brief-submit">
+              <button class="btn btn-primary btn-lg" type="submit" data-magnetic data-cursor="go"><span class="btn-label" id="brief-submit-label">Review and send</span></button>
+              <p class="f-help">We only use your details to reply to you.</p>
+            </div>
+          </div>
+          <div class="brief-ready" id="brief-ready" hidden tabindex="-1">
+            <p class="ready-big" id="ready-title">Your brief is ready.</p>
+            <p id="ready-sub">Choose how to send it. Everything's filled in for you.</p>
+            <pre class="ready-summary" id="ready-summary"></pre>
+            <div class="ready-actions">
+              <a class="btn btn-wa" id="ready-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn-label">Send on WhatsApp</span></a>
+              <a class="btn btn-ghost" id="ready-mail" href="mailto:" hidden><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="btn-label">Send by email</span></a>
+              <button class="btn btn-ghost" id="ready-copy" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg><span class="btn-label">Copy brief</span></button>
+            </div>
+            <p class="ready-status" id="ready-status" role="status"></p>
+            <button class="text-btn" id="ready-edit" type="button">Edit the brief</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-mark" id="foot-mark" aria-hidden="true">bynourharidy</div>
+  <div class="foot-cols band-x">
+    <p class="foot-say">Websites that make businesses impossible to ignore.</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#work">Work</a><a href="#play">Play</a><a href="#services">Services</a><a href="#why">Why us</a><a href="#lab">Lab</a><a href="#contact">Start a project</a>
+    </nav>
+    <div class="foot-talk">
+      <a href="https://wa.me/" data-wa="Hi bynourharidy, I'd like to talk about a website." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a href="#" id="foot-mail" hidden><svg aria-hidden="true"><use href="#i-mail"/></svg><span></span></a>
+      <button class="text-btn" id="foot-blackout" type="button" aria-pressed="false" hidden>Blackout mode</button>
+    </div>
+  </div>
+  <div class="foot-base band-x">
+    <p>Every project shown on this site is a concept created by bynourharidy to show what's possible.</p>
+    <p>&copy; <span id="year">2026</span> bynourharidy <button class="spark spark-inline" data-spark="footer" aria-label="Hidden spark"><svg aria-hidden="true"><use href="#i-spark"/></svg></button></p>
+    <a class="to-top" href="#top">Back to top</a>
+  </div>
+</footer>
+
+<!-- Concept "pages" open here, with a curtain transition -->
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-name" hidden data-lenis-prevent>
+  <div class="case-bar">
+    <button class="case-back" id="case-back" type="button"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg><span>Back to bynourharidy</span></button>
+    <p class="case-name"><b id="case-name">Brasa</b> <span>Concept project</span></p>
+    <a class="case-next" id="case-next" href="#maison-vela"><span>Next</span><b id="case-next-name">Maison Vela</b><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="case-body" id="case-body"></div>
+  <div class="case-end">
+    <p class="case-end-big" id="case-end-big">Want a site like this for your business?</p>
+    <ul class="case-notes" id="case-notes"></ul>
+    <div class="case-end-ctas">
+      <a class="btn btn-primary" href="#contact" id="case-cta" data-magnetic data-cursor="go"><span class="btn-label">Let's build yours</span></a>
+      <a class="btn btn-ghost" href="#maison-vela" id="case-next-2"><span class="btn-label">Next concept</span></a>
+    </div>
+  </div>
+</div>
+<div class="curtain" id="curtain" aria-hidden="true"><span class="curtain-word" id="curtain-word"></span></div>
+<div class="blackout" aria-hidden="true"></div>
+
+<!-- Blink, the studio guide -->
+<div class="blink" id="blink">
+  <div class="blink-bubble" id="blink-bubble" hidden>
+    <p id="blink-text"></p>
+    <button class="blink-x" id="blink-x" type="button" aria-label="Dismiss message"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="blink-menu" id="blink-menu" hidden>
+    <p class="blink-menu-title">Hi, I'm Blink. Where to?</p>
+    <a href="#work">Show me the work</a>
+    <a href="#play">Let me play</a>
+    <a href="#contact">Start a project</a>
+    <a href="https://wa.me/" data-wa="Hi bynourharidy, I'd like to talk about a website." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <p class="blink-hunt" id="blink-hunt">Sparks found: 0 of 7</p>
+    <button type="button" id="blink-blackout" aria-pressed="false" hidden>Blackout mode</button>
+    <button type="button" id="blink-hush" aria-pressed="false">Hush, Blink</button>
+  </div>
+  <button class="blink-btn" id="blink-btn" type="button" aria-expanded="false" aria-controls="blink-menu" aria-label="Blink, the studio guide. Open menu">
+    <svg class="blink-orb" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><radialGradient id="orb-g" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFF8EC"/><stop offset=".42" stop-color="#FFB37E"/><stop offset="1" stop-color="#FF5B1A"/></radialGradient></defs>
+      <circle cx="32" cy="32" r="26" fill="url(#orb-g)"/>
+      <g class="blink-eyes"><ellipse cx="24" cy="31" rx="3.6" ry="5.2" fill="#2A0D02"/><ellipse cx="40" cy="31" rx="3.6" ry="5.2" fill="#2A0D02"/></g>
+      <g class="blink-happy" fill="none" stroke="#2A0D02" stroke-width="3" stroke-linecap="round"><path d="M20 32q4-6 8 0"/><path d="M36 32q4-6 8 0"/></g>
+      <ellipse cx="25" cy="17" rx="6" ry="3" fill="#fff" opacity=".55"/>
+    </svg>
+    <span class="blink-count" id="blink-count" aria-hidden="true"></span>
+  </button>
+</div>
+
+<div class="cursor" aria-hidden="true"><div class="cursor-ring"><span class="cursor-label"></span></div><div class="cursor-dot"></div></div>
+<div class="sr-only" id="sr-live" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/concepts.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
