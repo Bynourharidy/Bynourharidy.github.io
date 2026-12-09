@@ -33,13 +33,20 @@
   const L = { x: P.x, y: P.y };
   const loop = (t) => { for (const fn of tasks) fn(t); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  const onPointer = (e) => { P.x = e.clientX; P.y = e.clientY; P.moved = true; P.last = performance.now(); };
+  const onPointer = (e) => { P.x = e.clientX; P.y = e.clientY; P.sy = scrollY; P.moved = true; P.last = performance.now(); };
   addEventListener('pointermove', onPointer, { passive: true });
   addEventListener('pointerdown', onPointer, { passive: true });
 
   const resizers = [];
   let rzT = 0;
-  addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => resizers.forEach((fn) => fn()), 140); });
+  /* Phones resize the viewport whenever the address bar slides away. Re-measuring then would make the
+     giant type jump mid-scroll, so height-only changes on touch screens are ignored. */
+  let rzW = innerWidth, rzH = innerHeight;
+  addEventListener('resize', () => {
+    if (!fine && innerWidth === rzW && Math.abs(innerHeight - rzH) < 180) return;
+    rzW = innerWidth; rzH = innerHeight;
+    clearTimeout(rzT); rzT = setTimeout(() => resizers.forEach((fn) => fn()), 140);
+  });
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
@@ -66,14 +73,14 @@
     const setHush = () => { hushBtn.setAttribute('aria-pressed', String(hush)); hushBtn.textContent = hush ? 'Let Blink talk again' : 'Hush, Blink'; };
     setHush();
     function happy(ms) { wrap.classList.add('is-happy'); clearTimeout(happyT); if (ms) happyT = setTimeout(() => wrap.classList.remove('is-happy'), ms); }
-    function hide() { bub.hidden = true; showing = false; setTimeout(pump, 1400); }
+    function hide() { bub.hidden = true; showing = false; wrap.classList.remove('is-talking'); setTimeout(pump, 1400); }
     const inView = (el) => { if (!el) return true; const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
     function pump() {
       if (showing || !menu.hidden) return;
       while (queue.length && !inView(queue[0].el)) queue.shift();
       if (!queue.length) return;
       const msg = queue.shift().msg;
-      showing = true; txt.textContent = msg; bub.hidden = false; happy(1000);
+      showing = true; txt.textContent = msg; bub.hidden = false; wrap.classList.add('is-talking'); happy(1000);
       clearTimeout(hideT); hideT = setTimeout(hide, clamp(msg.length * 60, 4500, 9000));
     }
     function say(msg, once, force, el) {
@@ -85,7 +92,7 @@
     $('#blink-x').addEventListener('click', () => { clearTimeout(hideT); queue = []; hide(); });
     function toggleMenu(open) {
       menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
-      if (open) { bub.hidden = true; showing = false; clearTimeout(hideT); const f = $('a, button', menu); if (f) f.focus(); }
+      if (open) { bub.hidden = true; showing = false; wrap.classList.remove('is-talking'); clearTimeout(hideT); const f = $('a, button', menu); if (f) f.focus(); }
     }
     btn.addEventListener('click', () => toggleMenu(menu.hidden));
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggleMenu(false); });
@@ -123,12 +130,15 @@
     }
     function place() {
       lastPlace = performance.now(); placed = true;
-      if (!menu.hidden || wrap.matches(':hover') || root.classList.contains('case-open')) return;
+      if (!menu.hidden || (fine && wrap.matches(':hover')) || root.classList.contains('case-open')) return;
       const cs = getComputedStyle(wrap), size = btn.offsetWidth;
       const right = root.clientWidth - parseFloat(cs.right), bottom = innerHeight - parseFloat(cs.bottom);
       const rest = { left: right - size, top: bottom - size, width: size, height: size, bottom };
       let l = 0, t = false;
-      for (let i = 0; i < 6; i++) {
+      /* On a phone screen every spot covers something, so Blink rests peeking from the edge
+         and comes out only to talk or when tapped. */
+      if (root.clientWidth < 700 && bub.hidden) t = true;
+      else for (let i = 0; i < 6; i++) {
         const hits = controlsUnder(rest, l);
         if (!hits.length) break;
         l = Math.max(l, rest.bottom - Math.min(...hits.map((h) => h.getBoundingClientRect().top)) + 12);
@@ -172,7 +182,11 @@
   const ambient = $('.ambient');
   if (!reduced) {
     let ax = P.x, ay = P.y;
-    tasks.add(() => { ax = lerp(ax, P.x, 0.06); ay = lerp(ay, P.y, 0.06); ambient.style.transform = `translate3d(${ax.toFixed(1)}px,${ay.toFixed(1)}px,0)`; });
+    tasks.add(() => {
+      if (Math.abs(P.x - ax) < 0.5 && Math.abs(P.y - ay) < 0.5) return;
+      ax = lerp(ax, P.x, 0.06); ay = lerp(ay, P.y, 0.06);
+      ambient.style.transform = `translate3d(${ax.toFixed(1)}px,${ay.toFixed(1)}px,0)`;
+    });
   }
   d.addEventListener('pointermove', (e) => {
     const b = e.target.closest && e.target.closest('.btn');
@@ -226,6 +240,8 @@
   const conceptMap = Object.fromEntries(BNH.CONCEPTS.map((c) => [c.slug, c]));
   const slugs = BNH.CONCEPTS.map((c) => c.slug);
   {
+    /* Previews out of view stop animating, which matters on phones. */
+    const miniIO = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('is-off', !en.isIntersecting)), { rootMargin: '120px' });
     const ro = new ResizeObserver((entries) => {
       for (const en of entries) en.target.style.setProperty('--s', (en.contentRect.width / 1280).toFixed(4));
     });
@@ -234,6 +250,7 @@
       if (!c) return;
       m.innerHTML = `<div class="mini-frame"><div class="cx cx-${c.slug} is-mini">${c.hero()}</div></div>`;
       ro.observe(m);
+      miniIO.observe(m);
     });
     $$('.proj[data-concept]').forEach((p) => { const c = conceptMap[p.dataset.concept]; const w = $('.proj-word', p); if (c && w) w.style.setProperty('--word-font', c.word); });
   }
@@ -287,7 +304,8 @@
   const shCols = Array.from({ length: SN }, (_, i) => { const t = i / (SN - 1); return `rgb(${Math.round(lerp(255, 46, t))},${Math.round(lerp(96, 12, t))},${Math.round(lerp(30, 4, t))})`; });
   let shadowK = root.classList.contains('intro') ? 0 : 1;
   const visible = new WeakMap();
-  const vio = new IntersectionObserver((entries) => entries.forEach((en) => visible.set(en.target, en.isIntersecting)), { rootMargin: '80px' });
+  let visGen = 0;
+  const vio = new IntersectionObserver((entries) => { entries.forEach((en) => visible.set(en.target, en.isIntersecting)); visGen++; }, { rootMargin: '80px' });
   shadowEls.forEach((el) => vio.observe(el)); vio.observe(hero);
   function castShadow(el, lx, ly) {
     const r = el.getBoundingClientRect();
@@ -303,29 +321,51 @@
     shadowEls.forEach((el) => castShadow(el, innerWidth * 0.1, -innerHeight * 0.2));
     resizers.push(() => shadowEls.forEach((el) => castShadow(el, innerWidth * 0.1, -innerHeight * 0.2)));
   } else {
-    let rx = 0, ry = 0, lastKey = '';
+    /* With a mouse the light follows the cursor (and drifts on its own until the cursor moves).
+       On touch screens it lives on the page and moves only where the visitor taps, so the
+       heavy shadows are not repainted on every frame or while scrolling. */
+    let rx = 0, ry = 0, lastKey = '', lastF = '';
+    const Ld = { x: innerWidth * 0.16, y: innerHeight * 0.14 };
+    const amp = () => (innerWidth < 700 ? 0.35 : 1);
     tasks.add((t) => {
-      if (!P.moved || (!fine && performance.now() - P.last > 2500)) {
-        L.x = lerp(L.x, innerWidth * (0.5 + Math.cos(t / 2400) * 0.38), 0.05);
-        L.y = lerp(L.y, innerHeight * (0.28 + Math.sin(t / 2400) * 0.22), 0.05);
-      } else { L.x = lerp(L.x, P.x, 0.09); L.y = lerp(L.y, P.y, 0.09); }
-      const key = L.x.toFixed(0) + ',' + L.y.toFixed(0) + ',' + scrollY + ',' + shadowK.toFixed(2);
-      if (key === lastKey) return;
-      lastKey = key;
-      shadowEls.forEach((el) => { if (visible.get(el)) castShadow(el, L.x, L.y); });
-      if (!visible.get(hero)) return;
-      const hr = hero.getBoundingClientRect();
-      hero.style.setProperty('--lx', (L.x - hr.left).toFixed(0) + 'px');
-      hero.style.setProperty('--ly', (L.y - hr.top).toFixed(0) + 'px');
-      const px = L.x / innerWidth - 0.5, py = L.y / innerHeight - 0.5;
+      let lx, ly, key;
       if (fine) {
-        rx = lerp(rx, -py * 7, 0.08); ry = lerp(ry, px * 9, 0.08);
-        heroType.style.setProperty('--rx', rx.toFixed(2) + 'deg'); heroType.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        if (!P.moved) {
+          L.x = lerp(L.x, innerWidth * (0.5 + Math.cos(t / 2400) * 0.38), 0.05);
+          L.y = lerp(L.y, innerHeight * (0.28 + Math.sin(t / 2400) * 0.22), 0.05);
+        } else { L.x = lerp(L.x, P.x, 0.09); L.y = lerp(L.y, P.y, 0.09); }
+        lx = L.x; ly = L.y;
+        key = lx.toFixed(0) + ',' + ly.toFixed(0) + ',' + scrollY;
+      } else {
+        const tx = P.moved ? P.x : innerWidth * 0.16, ty = P.moved ? P.y + (P.sy || 0) : innerHeight * 0.14;
+        Ld.x = Math.abs(tx - Ld.x) < 0.5 ? tx : lerp(Ld.x, tx, 0.08);
+        Ld.y = Math.abs(ty - Ld.y) < 0.5 ? ty : lerp(Ld.y, ty, 0.08);
+        lx = Ld.x; ly = Ld.y - scrollY;
+        key = Ld.x.toFixed(0) + ',' + Ld.y.toFixed(0);
       }
-      const sy = scrollY;
+      key += ',' + shadowK.toFixed(2) + ',' + visGen;
+      if (key !== lastKey) {
+        lastKey = key;
+        shadowEls.forEach((el) => { if (visible.get(el)) castShadow(el, lx, ly); });
+        if (visible.get(hero)) {
+          const hr = hero.getBoundingClientRect();
+          hero.style.setProperty('--lx', (lx - hr.left).toFixed(0) + 'px');
+          hero.style.setProperty('--ly', (ly - hr.top).toFixed(0) + 'px');
+          if (fine) {
+            const px = lx / innerWidth - 0.5, py = ly / innerHeight - 0.5;
+            rx = lerp(rx, -py * 7, 0.08); ry = lerp(ry, px * 9, 0.08);
+            heroType.style.setProperty('--rx', rx.toFixed(2) + 'deg'); heroType.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+          }
+        }
+      }
+      if (!visible.get(hero)) return;
+      const fkey = lx.toFixed(0) + ',' + ly.toFixed(0) + ',' + scrollY;
+      if (fkey === lastF) return;
+      lastF = fkey;
+      const px = lx / innerWidth - 0.5, py = ly / innerHeight - 0.5, sy = scrollY, k = amp();
       floats.forEach((f) => {
         const dp = +f.dataset.depth || 0.5;
-        f.style.transform = `translate3d(${(-px * dp * 70).toFixed(1)}px,${(-py * dp * 46 - sy * dp * 0.18).toFixed(1)}px,0)`;
+        f.style.transform = `translate3d(${(-px * dp * 70 * k).toFixed(1)}px,${(-py * dp * 46 * k - sy * dp * 0.18).toFixed(1)}px,0)`;
       });
     });
   }
@@ -571,6 +611,11 @@
       $('#tf-feats').innerHTML = t.feats.map(([b, s]) => `<div class="tf-feat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
       $('#tf-art').innerHTML = BNH.art[t.art] ? BNH.art[t.art]() : '';
       $$('.tf-chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tfKey === k)));
+      const row = $('.tf-chips'), on = $(`.tf-chip[data-tf-key="${k}"]`);
+      if (on && row.scrollWidth > row.clientWidth + 2) {
+        const x = on.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+        row.scrollTo({ left: Math.max(0, x - (row.clientWidth - on.offsetWidth) / 2), behavior: origin && !reduced ? 'smooth' : 'auto' });
+      }
       tfText(); store.set('tf-key', k);
     };
     if (origin && d.startViewTransition && !reduced) {
@@ -741,7 +786,7 @@
       const pair = PAIRS[(h >> 3) % PAIRS.length];
       out.style.setProperty('--w-bg', pal[3]); out.style.setProperty('--w-ink', pal[1]); out.style.setProperty('--w-font', `'${pair[0]}', sans-serif`);
       $('#word-lock').textContent = word;
-      $('#word-sw').innerHTML = pal.map((c) => `<span style="--c:${c};--t:${lum(c) > 0.35 ? '#111' : '#fff'}">${c}</span>`).join('');
+      $('#word-sw').innerHTML = pal.map((c) => `<span style="--c:${c};--t:${lum(c) > 0.35 ? '#111' : '#fff'}"><i>${c}</i></span>`).join('');
       $('#word-pair').textContent = `${pair[0]} with ${pair[1]}`;
     }
     brand();
