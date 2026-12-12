@@ -22,6 +22,12 @@ This repo is the studio website for bynourharidy, a web design studio. It's live
 - Blink, the guide, steps aside from buttons. On phones it rests peeking from the bottom-right edge and comes out only to talk or when tapped.
 - Every feature needs a reduced-motion path, keyboard access and visible focus. Inputs stay at 16px or larger so iOS doesn't zoom.
 
+## Address and search
+
+- The live address is `https://bynourharidy.github.io/`. It is written in the canonical link, `og:url`, `og:image`, the JSON-LD `url` and `image`, `robots.txt` and `sitemap.xml`. Change all of them together.
+- A custom domain also needs a `CNAME` file holding the bare domain. Add it only once the domain's DNS points at GitHub Pages, or the site redirects to an address that doesn't load yet.
+- `og-image.jpg` is the 1200×630 link preview. Keep the wordmark well inside the frame, because chat apps crop it.
+
 ## Before pushing
 
 1. `node --check assets/js/*.js`

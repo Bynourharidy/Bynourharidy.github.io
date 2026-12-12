@@ -11,7 +11,11 @@ Open `assets/js/config.js` and fill in:
 - `formEndpoint` (optional): a URL that accepts a JSON POST (for example Formspree or a serverless function). When it is set, the form sends briefs straight to you. Without it, visitors review their brief and send it on WhatsApp, by email or by copying it.
 - `budgets` and `websiteTypes`: the choices in the form.
 
-Also worth adding once you have a domain: a share image (`og:image`) and `og:url` in the `<head>` of `index.html`.
+## Search and sharing
+
+The `<head>` of `index.html` sets the page's canonical address, the link preview (`og:url` and the share image `og-image.jpg`, 1200×630) and the studio's details for Google (the JSON-LD block). `robots.txt` and `sitemap.xml` point search engines at the page.
+
+The address `https://bynourharidy.github.io/` appears in six places. If it changes, for example to a custom domain, update all of them: the canonical link, `og:url`, `og:image`, the `url` and `image` in the JSON-LD, `robots.txt` and `sitemap.xml`.
 
 ## Where things live
 
