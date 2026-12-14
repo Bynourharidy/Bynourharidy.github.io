@@ -12,7 +12,7 @@ window.SITE_CONFIG = {
 
   // Optional: a form backend that accepts JSON POSTs (Formspree, Basin, your own API...).
   // When set, the form sends briefs straight to it instead of opening WhatsApp or email.
-  formEndpoint: "https://formsubmit.co/ajax/noureldinharidy909@gmail.com",
+  formEndpoint: "",
 
   // Website types shown in the contact form.
   websiteTypes: ["Business website", "Online store", "Landing page", "Brand + website", "Redesign", "Something else"]
