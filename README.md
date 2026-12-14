@@ -15,7 +15,9 @@ Open `assets/js/config.js` and fill in:
 
 The `<head>` of `index.html` sets the page's canonical address, the link preview (`og:url` and the share image `og-image.jpg`, 1200×630) and the studio's details for Google (the JSON-LD block). `robots.txt` and `sitemap.xml` point search engines at the page.
 
-The address `https://bynourharidy.github.io/` appears in six places. If it changes, for example to a custom domain, update all of them: the canonical link, `og:url`, `og:image`, the `url` and `image` in the JSON-LD, `robots.txt` and `sitemap.xml`.
+The site lives at `https://bynourharidy.com/` (the `CNAME` file tells GitHub Pages to serve it there; the old `bynourharidy.github.io` address forwards to it). The domain is registered at Namecheap, whose DNS points it at GitHub Pages.
+
+The address appears in seven places. If it changes, update all of them: the canonical link, `og:url`, `og:image`, the `url` and `image` in the JSON-LD, `robots.txt` and `sitemap.xml`, plus the `CNAME` file.
 
 ## Where things live
 

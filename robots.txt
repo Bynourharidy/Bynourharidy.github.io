@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bynourharidy.github.io/sitemap.xml
+Sitemap: https://bynourharidy.com/sitemap.xml

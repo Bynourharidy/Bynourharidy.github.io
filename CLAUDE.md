@@ -1,6 +1,6 @@
 # Working notes for bynourharidy
 
-This repo is the studio website for bynourharidy, a web design studio. It's live at https://bynourharidy.github.io. GitHub Pages publishes `main` as it is, so a push to `main` goes live in about a minute. The README explains the files and settings. These notes cover how to work on the site.
+This repo is the studio website for bynourharidy, a web design studio. It's live at https://bynourharidy.com (the old https://bynourharidy.github.io address forwards there). GitHub Pages publishes `main` as it is, so a push to `main` goes live in about a minute. The README explains the files and settings. These notes cover how to work on the site.
 
 ## The studio
 
@@ -24,8 +24,8 @@ This repo is the studio website for bynourharidy, a web design studio. It's live
 
 ## Address and search
 
-- The live address is `https://bynourharidy.github.io/`. It is written in the canonical link, `og:url`, `og:image`, the JSON-LD `url` and `image`, `robots.txt` and `sitemap.xml`. Change all of them together.
-- A custom domain also needs a `CNAME` file holding the bare domain. Add it only once the domain's DNS points at GitHub Pages, or the site redirects to an address that doesn't load yet.
+- The live address is `https://bynourharidy.com/`. It is written in the canonical link, `og:url`, `og:image`, the JSON-LD `url` and `image`, `robots.txt` and `sitemap.xml`, and the bare domain is in `CNAME`. Change all of them together.
+- The domain is registered at Namecheap (auto-renew on). Its DNS has four A records for `@` (185.199.108.153, .109, .110, .111) and a CNAME `www` to `bynourharidy.github.io`. Never remove `CNAME` from the repo, or the domain stops serving the site.
 - `og-image.jpg` is the 1200×630 link preview. Keep the wordmark well inside the frame, because chat apps crop it.
 
 ## Before pushing
