@@ -12,10 +12,7 @@ window.SITE_CONFIG = {
 
   // Optional: a form backend that accepts JSON POSTs (Formspree, Basin, your own API...).
   // When set, the form sends briefs straight to it instead of opening WhatsApp or email.
-  formEndpoint: "",
-
-  // Budget choices shown in the contact form (the field is optional).
-  budgets: ["Under $1,500", "$1,500 to $4,000", "$4,000 to $10,000", "$10,000+", "Not sure yet"],
+  formEndpoint: "https://formsubmit.co/ajax/noureldinharidy909@gmail.com",
 
   // Website types shown in the contact form.
   websiteTypes: ["Business website", "Online store", "Landing page", "Brand + website", "Redesign", "Something else"]

@@ -569,10 +569,11 @@
               <div class="chips" id="f-types"></div>
               <p class="f-err" id="e-type"></p>
             </fieldset>
-            <fieldset class="f">
-              <legend>Approximate budget <span class="opt">(optional)</span></legend>
-              <div class="chips" id="f-budgets"></div>
-            </fieldset>
+            <div class="f">
+              <label for="f-budget">Budget in mind? <span class="opt">(optional)</span></label>
+              <input id="f-budget" name="budget" type="text" maxlength="80" autocomplete="off" aria-describedby="h-budget">
+              <p class="f-help" id="h-budget">A rough figure is fine. Leave it empty if you're not sure yet.</p>
+            </div>
             <div class="f">
               <label for="f-msg">Tell us about the project</label>
               <textarea id="f-msg" name="message" rows="5" maxlength="1500" required aria-describedby="h-msg e-msg" placeholder="What do you sell, who buys it, and what should the website change for you?"></textarea>

@@ -558,9 +558,9 @@
   }
   function saveDraft() {
     const data = {};
-    ['name', 'business', 'contact', 'message'].forEach((n) => { data[n] = field(n).value; });
-    const ty = form.querySelector('input[name="type"]:checked'), bu = form.querySelector('input[name="budget"]:checked');
-    data.type = ty ? ty.value : ''; data.budget = bu ? bu.value : '';
+    ['name', 'business', 'contact', 'budget', 'message'].forEach((n) => { data[n] = field(n).value; });
+    const ty = form.querySelector('input[name="type"]:checked');
+    data.type = ty ? ty.value : '';
     store.set('draft', data);
   }
 
@@ -924,12 +924,11 @@
     }
     const chips = (name, arr) => arr.map((v) => `<label class="chip-opt"><input type="radio" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('');
     $('#f-types').innerHTML = chips('type', CFG.websiteTypes || ['Business website', 'Online store', 'Landing page', 'Something else']);
-    $('#f-budgets').innerHTML = chips('budget', CFG.budgets || []);
     const fieldsEl = $('#brief-fields'), ready = $('#brief-ready'), msg = field('message'), count = $('#msg-count');
     const draft = store.get('draft', null);
     if (draft) {
-      ['name', 'business', 'contact', 'message'].forEach((n) => { if (draft[n]) field(n).value = draft[n]; });
-      ['type', 'budget'].forEach((n) => { const r = $$(`input[name="${n}"]`, form).find((i) => i.value === draft[n]); if (r) r.checked = true; });
+      ['name', 'business', 'contact', 'budget', 'message'].forEach((n) => { if (draft[n]) field(n).value = draft[n]; });
+      ['type'].forEach((n) => { const r = $$(`input[name="${n}"]`, form).find((i) => i.value === draft[n]); if (r) r.checked = true; });
     }
     count.textContent = msg.value.length;
     if (CFG.formEndpoint) $('#brief-submit-label').textContent = 'Send my brief';
@@ -976,7 +975,7 @@
       }
       const v = (n) => field(n).value.trim();
       const type = form.querySelector('input[name="type"]:checked').value;
-      const budget = (form.querySelector('input[name="budget"]:checked') || {}).value;
+      const budget = field('budget').value.trim();
       briefText = ['New project brief from the bynourharidy website', '', `Name: ${v('name')}`, `Business: ${v('business')}`, `Reply to: ${v('contact')}`, `Needs: ${type}`].concat(budget ? [`Budget: ${budget}`] : []).concat(['', v('message')]).join('\n');
       $('#ready-summary').textContent = briefText;
       $('#ready-wa').href = waLink(briefText);
