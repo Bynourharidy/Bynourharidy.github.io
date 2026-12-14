@@ -1003,7 +1003,7 @@
     $('#ready-wa').addEventListener('click', () => sent('WhatsApp'));
     $('#ready-mail').addEventListener('click', () => sent('Your email app'));
     $('#ready-copy').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(briefText); $('#ready-status').textContent = 'Brief copied. Paste it wherever suits you.'; }
+      try { await navigator.clipboard.writeText(briefText); $('#ready-status').textContent = 'Brief copied. Paste it in a DM to @bynourharidy on Instagram.'; }
       catch (err) { $('#ready-status').textContent = 'Copying is blocked here. Select the text above and copy it instead.'; }
     });
     $('#ready-edit').addEventListener('click', () => { ready.hidden = true; fieldsEl.hidden = false; field('name').focus(); });
